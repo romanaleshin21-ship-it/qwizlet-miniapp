@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="description" content="Квизлит — стильные карточки для изучения языков." />
+  <title>Квизлит — учи слова легко</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Квизлит, на главную">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>квизлит</span>
+      </a>
+      <div class="top-actions"><span class="edition-tag">ЯЗЫКИ · КАРТОЧКИ</span></div>
+    </header>
+
+    <main id="main-content">
+      <section id="home-view" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span>ТВОЙ ЯЗЫКОВОЙ РИТМ</div>
+            <h1>Пара слов.<br><span>Большой шаг.</span></h1>
+            <p>Карточки, которые помогают словам остаться с тобой.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-a"></div><div class="orb orb-b"></div>
+            <div class="float-card float-back">bonjour</div>
+            <div class="float-card float-front">hello<span>привет</span></div>
+            <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow muted">ТВОЯ ПРАКТИКА</div><h2>Выбери язык</h2></div><div class="tiny-note">3 направления <span>↗</span></div></div>
+        <div class="language-grid">
+          <button class="language-card english" data-language="en">
+            <span class="lang-icon">EN<span class="icon-spark">✳</span></span>
+            <span class="lang-title">Английский</span><span class="lang-meta">Стартовый набор слов</span><span class="lang-arrow">↗</span>
+            <span class="card-glow"></span>
+          </button>
+          <button class="language-card french" data-language="fr">
+            <span class="lang-icon">FR<span class="icon-spark">✳</span></span>
+            <span class="lang-title">Французский</span><span class="lang-meta">Стартовый набор слов</span><span class="lang-arrow">↗</span>
+            <span class="card-glow"></span>
+          </button>
+          <button class="language-card custom" data-language="any">
+            <span class="lang-icon any-icon">✳</span>
+            <span class="lang-title">Любые</span><span class="lang-meta">Твои слова и переводы</span><span class="lang-arrow">↗</span>
+            <span class="card-glow"></span>
+          </button>
+        </div>
+
+        <div class="section-heading progress-heading"><div><div class="eyebrow muted">ТВОЙ ПРОГРЕСС</div><h2>На сегодня</h2></div></div>
+        <div class="progress-panel">
+          <div class="progress-ring" id="home-ring"><div><strong id="home-known">0</strong><span>выучено</span></div></div>
+          <div class="progress-copy"><strong id="home-total">0 карточек</strong><span>в твоей коллекции</span><div class="progress-bar"><i id="home-progress-bar"></i></div><small id="home-progress-label">Добавь первую карточку</small></div>
+          <span class="progress-deco">✳</span>
+        </div>
+        <footer class="footer-note">СОЗДАНО ДЛЯ ТВОЕГО ЛЮБОПЫТСТВА <span>✦</span></footer>
+      </section>
+
+      <section id="deck-view" class="view">
+        <div class="view-topline"><button class="back-button" data-back><span>←</span> Все языки</button><span class="deck-language" id="deck-language-label">ENGLISH</span></div>
+        <div class="deck-header"><div class="deck-heading"><div class="eyebrow muted">ТВОЯ КОЛОДА</div><h1 id="deck-title">Английский</h1><p id="deck-subtitle">Самые нужные слова на каждый день.</p></div><div class="deck-sticker" id="deck-sticker">EN<span>✳</span></div></div>
+        <div class="deck-stats"><div><strong id="deck-total">0</strong><span>всего</span></div><div><strong id="deck-review">0</strong><span>повторить</span></div><div><strong id="deck-known">0</strong><span>выучено</span></div><button class="add-card-button" id="add-card-open"><span>＋</span> Добавить</button></div>
+        <div class="study-wrap">
+          <div class="study-progress-line"><span id="study-position">КАРТОЧКА 01</span><span id="study-count">ИЗ 50</span></div>
+          <div class="study-track"><i id="study-track-fill"></i></div>
+          <button class="study-card" id="study-card" type="button" aria-label="Показать перевод">
+            <span class="study-card-top"><span class="study-language" id="study-language">EN · СЛОВО</span><span class="study-card-number" id="study-card-number">01 / 50</span></span>
+            <span class="study-card-center"><span class="study-word" id="study-word">время</span><span class="study-card-hint" id="study-card-hint">Нажми, чтобы перевернуть</span></span>
+            <span class="study-card-bottom"><span class="study-turn-icon">↻</span><span>ПЕРЕВЕРНУТЬ КАРТОЧКУ</span><span class="study-card-spark">✳</span></span>
+          </button>
+          <button class="face-toggle" id="study-face-toggle" type="button">Лицевая сторона: <strong>русский</strong><span>↔</span></button>
+          <div class="study-actions"><button class="study-skip" id="study-skip" type="button"><span>→</span> Скипнуть</button><button class="study-again" id="study-again" type="button"><span>↻</span> Надо повторить</button><button class="study-learned" id="study-learned" type="button"><span>✓</span> Выучил</button></div>
+          <div id="empty-state" class="empty-state hidden"><div class="empty-symbol">✳</div><h3>Пока пусто</h3><p>Добавь своё первое слово и начни собирать коллекцию.</p><button class="primary-button" id="empty-add">Создать карточку <span>↗</span></button></div>
+        </div>
+        <footer class="footer-note">МАЛЕНЬКИЕ ШАГИ — БОЛЬШОЙ ПРОГРЕСС <span>✦</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><button class="modal-close" id="modal-close" aria-label="Закрыть">×</button><div class="eyebrow muted">ТВОЯ КОЛЛЕКЦИЯ</div><h2 id="modal-title">Новая карточка</h2><p>Добавь слово и его перевод.</p>
+      <form id="card-form"><label for="front-input">Слово на русском</label><input id="front-input" name="front" maxlength="80" placeholder="Например, путешествие" required /><label for="back-input">Перевод <span id="translation-hint">на английском</span></label><input id="back-input" name="back" maxlength="100" placeholder="Например, journey" required /><button class="primary-button form-submit" type="submit">Создать карточку <span>↗</span></button></form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
