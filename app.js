@@ -98,6 +98,7 @@ document.querySelectorAll('.language-card').forEach((button) => button.addEventL
   renderDeck();
   setView('deck');
 }));
+$('#theory-open').addEventListener('click', () => setView('theory'));
 document.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => setView('home')));
 $('#add-card-open').addEventListener('click', openModal);
 $('#empty-add').addEventListener('click', openModal);
